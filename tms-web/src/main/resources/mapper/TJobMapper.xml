@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pinai.mapper.TJobMapper">
+
+    <resultMap type="com.pinai.po.TJob" id="TJobResult">
+        <result property="id" column="id"/>
+        <result property="touchOffStation" column="touch_off_station"/>
+        <result property="hollerType" column="holler_type"/>
+        <result property="startArea" column="start_area"/>
+        <result property="endArea" column="end_area"/>
+        <result property="startQrCode" column="start_qr_code"/>
+        <result property="endQrCode" column="end_qr_code"/>
+        <result property="jobWeight" column="job_weight"/>
+        <result property="jobStatus" column="job_status"/>
+        <result property="jobStatus" column="job_status"/>
+        <result property="jobId" column="job_id"/>
+        <result property="storageId" column="storage_id"/>
+        <result property="pagerIp" column="pager_ip"/>
+        <result property="createUser" column="create_user"/>
+        <result property="updateUser" column="update_user"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="delFlag" column="del_flag"/>
+    </resultMap>
+
+    <sql id="selectTJobVo">id
+    ,touch_off_station,holler_type,start_area,end_area,start_qr_code,end_qr_code,job_weight,job_status,job_id,storage_id,pager_ip,create_user,update_user,create_time,update_time,del_flag</sql>
+
+    <select id="selectTJobList" parameterType="com.pinai.po.TJob" resultMap="TJobResult">
+        select
+        <include refid="selectTJobVo"/>
+        from t_job
+        where del_flag='0'
+        <if test="touchOffStation != null  and touchOffStation != ''">and touch_off_station = #{touchOffStation}</if>
+        <if test="hollerType != null  and hollerType != ''">and holler_type = #{hollerType}</if>
+        <if test="startArea != null  and startArea != ''">and start_area = #{startArea}</if>
+        <if test="endArea != null  and endArea != ''">and end_area = #{endArea}</if>
+        <if test="startQrCode != null  and startQrCode != ''">and start_qr_code = #{startQrCode}</if>
+        <if test="endQrCode != null  and endQrCode != ''">and end_qr_code = #{endQrCode}</if>
+        <if test="jobWeight != null  and jobWeight != ''">and job_weight = #{jobWeight}</if>
+        <if test="jobStatus != null  and jobStatus != ''">and job_status = #{jobStatus}</if>
+        <if test="jobId != null  and jobId != ''">and job_id = #{jobId}</if>
+        <if test="storageId != null  and storageId != ''">and storage_id = #{storageId}</if>
+        <if test="pagerIp != null  and pagerIp != ''">and pager_ip = #{pagerIp}</if>
+        <if test="createUser != null  and createUser != ''">and create_user = #{createUser}</if>
+        <if test="updateUser != null  and updateUser != ''">and update_user = #{updateUser}</if>
+    </select>
+</mapper>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pinai.mapper.TAreaMapper">
+
+    <resultMap type="com.pinai.po.TArea" id="TAreaResult">
+        <result property="id" column="id"/>
+        <result property="areaCode" column="area_code"/>
+        <result property="areaName" column="area_name"/>
+        <result property="produceType" column="produce_type"/>
+        <result property="createUser" column="create_user"/>
+        <result property="updateUser" column="update_user"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="delFlag" column="del_flag"/>
+    </resultMap>
+
+    <sql id="selectTAreaVo">id
+    ,area_code,area_name,produce_type,create_user,update_user,create_time,update_time,del_flag</sql>
+
+    <select id="selectTAreaList" parameterType="com.pinai.po.TArea" resultMap="TAreaResult">
+        select
+        <include refid="selectTAreaVo"/>
+        from t_area
+        where del_flag='0'
+        <if test="areaCode != null  and areaCode != ''">and area_code = #{areaCode}</if>
+        <if test="areaName != null  and areaName != ''">and area_name like concat('%', #{areaName}, '%')</if>
+        <if test="produceType != null  and produceType != ''">and produce_type = #{produceType}</if>
+        <if test="createUser != null  and createUser != ''">and create_user = #{createUser}</if>
+        <if test="updateUser != null  and updateUser != ''">and update_user = #{updateUser}</if>
+        order by create_time desc
+    </select>
+
+
+</mapper>

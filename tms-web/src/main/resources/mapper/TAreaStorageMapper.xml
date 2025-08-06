@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pinai.mapper.TAreaStorageMapper">
+
+    <resultMap type="com.pinai.po.TAreaStorage" id="TAreaStorageResult">
+        <result property="id" column="id"/>
+        <result property="areaCode" column="area_code"/>
+        <result property="areaName" column="area_name"/>
+        <result property="storageId" column="storage_id"/>
+        <result property="storageStatus" column="storage_status"/>
+        <result property="mark" column="mark"/>
+        <result property="pointId" column="point_id"/>
+        <result property="createUser" column="create_user"/>
+        <result property="updateUser" column="update_user"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="delFlag" column="del_flag"/>
+    </resultMap>
+
+    <sql id="selectTAreaStorageVo">id
+    ,area_code,area_name,storage_id,storage_status,mark,point_id,create_user,update_user,create_time,update_time,del_flag</sql>
+
+    <select id="selectTAreaStorageList" parameterType="com.pinai.po.TAreaStorage"
+            resultMap="TAreaStorageResult">
+        select
+        <include refid="selectTAreaStorageVo"/>
+        from t_area_storage
+        where del_flag='0'
+        <if test="areaCode != null  and areaCode != ''">and area_code = #{areaCode}</if>
+        <if test="areaName != null  and areaName != ''">and area_name like concat('%', #{areaName}, '%')</if>
+        <if test="storageId != null  and storageId != ''">and storage_id like concat('%', #{storageId}, '%')</if>
+        <if test="storageStatus != null  and storageStatus != ''">and storage_status = #{storageStatus}</if>
+        <if test="mark != null  and mark != ''">and mark = #{mark}</if>
+        <if test="pointId != null  and pointId != ''">and point_id = #{pointId}</if>
+        <if test="createUser != null  and createUser != ''">and create_user = #{createUser}</if>
+        <if test="updateUser != null  and updateUser != ''">and update_user = #{updateUser}</if>
+        order by create_time desc
+    </select>
+
+
+</mapper>

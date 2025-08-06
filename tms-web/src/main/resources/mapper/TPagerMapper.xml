@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pinai.mapper.TPagerMapper">
+
+    <resultMap type="com.pinai.po.TPager" id="TPagerResult">
+        <result property="id" column="id"/>
+        <result property="pagerId" column="pager_id"/>
+        <result property="pagerIp" column="pager_ip"/>
+        <result property="pagerPort" column="pager_port"/>
+        <result property="areaCode" column="area_code"/>
+        <result property="areaName" column="area_name"/>
+        <result property="jobId" column="job_id"/>
+        <result property="pointId" column="point_id"/>
+        <result property="qrCode" column="qr_code"/>
+        <result property="createUser" column="create_user"/>
+        <result property="updateUser" column="update_user"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="delFlag" column="del_flag"/>
+    </resultMap>
+
+    <sql id="selectTPagerVo">id
+    ,pager_id,pager_ip,pager_port,area_code,area_name,job_id,point_id,qr_code,create_user,update_user,create_time,update_time,del_flag</sql>
+
+    <select id="selectTPagerList" parameterType="com.pinai.po.TPager" resultMap="TPagerResult">
+        select
+        <include refid="selectTPagerVo"/>
+        from t_pager
+        where del_flag='0'
+        <if test="pagerId != null  and pagerId != ''">and pager_id = #{pagerId}</if>
+        <if test="pagerIp != null  and pagerIp != ''">and pager_ip = #{pagerIp}</if>
+        <if test="pagerPort != null  and pagerPort != ''">and pager_port = #{pagerPort}</if>
+        <if test="areaCode != null  and areaCode != ''">and area_code = #{areaCode}</if>
+        <if test="areaName != null  and areaName != ''">and area_name like concat('%', #{areaName}, '%')</if>
+        <if test="jobId != null  and jobId != ''">and job_id = #{jobId}</if>
+        <if test="pointId != null  and pointId != ''">and point_id = #{pointId}</if>
+        <if test="qrCode != null  and qrCode != ''">and qr_code = #{qrCode}</if>
+        <if test="createUser != null  and createUser != ''">and create_user = #{createUser}</if>
+        <if test="updateUser != null  and updateUser != ''">and update_user = #{updateUser}</if>
+        order by create_time desc
+    </select>
+
+
+</mapper>
